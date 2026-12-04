@@ -1,0 +1,21 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY TaskWave.sln ./
+COPY src/TaskWave.Domain/TaskWave.Domain.csproj src/TaskWave.Domain/
+COPY src/TaskWave.Application/TaskWave.Application.csproj src/TaskWave.Application/
+COPY src/TaskWave.Persistence/TaskWave.Persistence.csproj src/TaskWave.Persistence/
+COPY src/TaskWave.Infrastructure/TaskWave.Infrastructure.csproj src/TaskWave.Infrastructure/
+COPY src/TaskWave.API/TaskWave.API.csproj src/TaskWave.API/
+COPY src/TaskWave.Gateway/TaskWave.Gateway.csproj src/TaskWave.Gateway/
+COPY src/TaskWave.Jobs/TaskWave.Jobs.csproj src/TaskWave.Jobs/
+COPY src/TaskWave.Tests/TaskWave.Tests.csproj src/TaskWave.Tests/
+RUN dotnet restore src/TaskWave.API/TaskWave.API.csproj
+COPY src/ src/
+RUN dotnet publish src/TaskWave.API/TaskWave.API.csproj -c Release -o /app /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /app .
+ENV ASPNETCORE_URLS=http://+:8080
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "TaskWave.API.dll"]

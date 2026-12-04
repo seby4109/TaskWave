@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+**/.git/
+client/**/node_modules/
+client/**/dist/
+**/.angular/

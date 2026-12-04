@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+TestResults/
+coverage/
+client/**/node_modules/
+client/**/dist/
+client/**/.angular/
+*.log
+appsettings.*.local.json
+.DS_Store
